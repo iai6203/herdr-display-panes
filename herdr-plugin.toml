@@ -1,0 +1,28 @@
+id = "display-panes"
+name = "Display Panes"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "tmux-style display-panes: number the panes of the current tab and press a number to focus that pane."
+platforms = ["macos", "linux"]
+
+# Runs once at `herdr plugin install`: fail early with a clear message when Python is missing or too old.
+[[build]]
+command = ["python3", "-c", "import sys; sys.exit(0 if sys.version_info >= (3, 9) else 'display-panes needs Python 3.9 or newer, found ' + sys.version.split()[0])"]
+
+# The action users bind a key to. It opens the picker popup.
+# Herdr runs argv without a shell, so `sh -c` is used to expand the environment variables.
+[[actions]]
+id = "show"
+title = "Display panes"
+description = "Number the panes of the current tab and focus the one whose number you press."
+contexts = ["global", "workspace", "pane"]
+command = ["sh", "-c", "exec \"$HERDR_BIN_PATH\" plugin pane open --plugin \"$HERDR_PLUGIN_ID\" --entrypoint picker"]
+
+# Full-screen popup that draws the numbers and reads the key.
+[[panes]]
+id = "picker"
+title = "Display panes"
+placement = "popup"
+width = "100%"
+height = "100%"
+command = ["sh", "-c", "exec python3 \"$HERDR_PLUGIN_ROOT/display_panes.py\""]
