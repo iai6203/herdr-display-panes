@@ -12,6 +12,14 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
         python: ["3.9", "3.13"]
+        # ubuntu-latest(26.04)에는 setup-python이 제공하는 Python 3.9가 없어서
+        # Linux의 3.9 조합만 ubuntu-24.04에서 실행한다.
+        exclude:
+          - os: ubuntu-latest
+            python: "3.9"
+        include:
+          - os: ubuntu-24.04
+            python: "3.9"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
